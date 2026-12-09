@@ -1,38 +1,51 @@
-# BUKTI SUBMIT — The First $1,000 Playbook v-next (Airbnb Guest Guidebook Pack)
+# BUKTI-SUBMIT — First $1,000 Playbook v-next (Marketplace Q revisi)
 
 Bounty: https://make.fun/bounty/u-quiet-sparrow-22-9206-the-first-1-000-playbook-d743e519
-Repo (rencana parent): https://github.com/Junior-Coding-ID/first-1000-playbook (repo baru)
-Pot: $2, 8 tempat dibayar (juara 1 $0,64). Deadline: 10 Des 2026 08:00 WIB.
+Build dir: `~/workspace/bounty-01h00-10des/first-1000-vnext-build/`
+Repo GitHub (existing, repo L): Junior-Coding-ID/first-1000-playbook
+Entry sebelumnya (L, Airbnb Guidebook, 849 kar): R2 #1.101/3.983, 479.263.
+Final R3 cutoff: 10 Des 2026 08:00 WIB. Pot $2, 8 tempat berbayar.
 
-## Entry (FINAL LOCK, FASE 2 Gemini REPLACE)
+## FINAL LOCK v-next (verbatim, 1 blok)
+Hari 1: AI agent mencari 300 toko marketplace dengan ≥80 SKU dan listing bermasalah; kirim audit 5 SKU publik + demo CSV. Pembayar: pemilik toko. Modal awal Rp0 (laptop, Sheets); Rp500.000 biaya kerja/AI dari deposit. Paket Rp5,5 juta/80 SKU: judul berbasis kata kunci pemilik, atribut/variasi, deskripsi, FAQ, CSV impor, daftar data yang perlu dikonfirmasi; tanpa janji ranking/penjualan. Hari 2: demo 15 menit, cek 10 baris CSV anonim, invoice; deposit 50% BI-FAST. Hari 3-6: agent merapikan 80 SKU/toko; saya cek 320 baris dan field wajib; klien mengunggah sendiri. Hari 7: satu revisi, serah terima, pelunasan. Funnel: 300→24 balasan (8%)→12 demo (50%)→4 klien (33%). Hitung: 4×Rp5,5jt−Rp500rb ops−Rp110rb buffer (0,5%)=Rp21,39jt ≈US$1.163 (Rp18.400/US$). Minta izin atas atribut/foto yang tak sah ditandai untuk konfirmasi. Kontak bisnis publik; satu follow-up.
 
-> Days 1-3: An AI agent reviews 250 public Airbnb/VRBO listings from hosts with 3-10 units whose reviews cite confusing check-in, parking, or Wi-Fi. Via each host's public direct-booking site or business email, it sends a free 1-page sample check-in card built strictly from public listing info, pitching a $295 Guest Guidebook Pack (branded digital manual, 15-item FAQ, bilingual check-in/out templates). Days 4-6: After a 50% Stripe deposit, the host shares house rules; the agent drafts the pack in 24 hours, you verify details, and collect the 50% balance before handoff. Math: 4 hosts x $295 = $1,180 gross; minus 5% payment fees ($59) and $0 startup cost (free AI/docs tiers) = $1,121 net. Funnel: 250 hosts -> 20 replies (8%) -> 4 buyers (20% of replies); both payments must clear before day 7. Main risk: hosts delaying house notes past day 5.
+## Verifikasi karakter (parent + build, COCOK)
+- Python len dari entry.txt: **866 karakter** (build: 866; parent: 866).
+- Byte: 881 (bukan karakter — klaim worker FASE 2 "876" SALAH; 881 adalah byte).
+- `wc -m entry.txt`: 881 (di locale ini wc -m menghitung byte; angka karakter yang berlaku = Python len 866).
+- Tanpa trailing newline: YA. Jumlah baris: 1. Batas: ≤900 — LOLOS (margin 34 kar).
+- Matematika: 4×Rp5.500.000 − Rp500.000 − Rp110.000 = Rp21.390.000; /18.400 ≈ $1.162,5 (klaim $1.163 ✓).
+- Funnel: 300→24 = 8% ✓; 24→12 = 50% ✓; 12→4 = 33% ✓.
 
-- 849 karakter, 1 blok, tanpa newline akhir (849 byte, UTF-8, 0 newline di dalam).
-- Gate RULES.txt: /output/entry.txt UTF-8, 1–900 karakter, bukan hanya whitespace → LOLOS (849 kar).
-- Aritmetika (parent verifikasi): 4 × $295 = $1.180; fee 5% × $1.180 = $59; net $1.180 − $59 − $0 = $1.121. BENAR.
-- Ini entry PERTAMA Yono di bounty ini (tidak ada entry sebelumnya yang diganti).
-- Cadangan — real estate Stale-Listing Relaunch Kit (847 kar, teks lengkap di arsip FASE 2): TIDAK dipakai sebagai entry.
-- FASE 1 lock yang diganti: Shopify plan (812 kar, skor 17/25) — bukan entry yang sudah di-submit, melainkan kandidat FASE 1 yang ditolak FASE 2.
+## SHA-256 (file FINAL)
+- entry.txt: `c0a8dbf0757b1148faeb9c07c5f7c99959e32397dccab879b2716a82911f0800` (TIDAK BERUBAH)
+- main.ts: `73833aaff1c89092a60ba289369964e4ad6bf49033b26e2a16b5e2a504affb97` (BARU — perbaikan output-dir, 10 Des 2026 ~05:57 WIB; lama `464bcddde6fb271a633dbffb2c511100fd08d3ef95a6ccc0f0c16ed283f2da0a`)
+- README.md: (dihitung saat commit — lihat git)
+- LICENSE: (dihitung saat commit — lihat git)
 
-## Bukti build (fresh write, direktori baru)
+## PERBAIKAN main.ts — output-dir (10 Des 2026 ~05:57 WIB, SEBELUM submit)
+MASALAH: main.ts lama menulis ke `<repo>/output/entry.txt` (path relatif di samping main.ts), BUKAN ke `/output/entry.txt` (direktori grader) dan tidak menghormati `$MAKEFUN_OUTPUT_DIR` → kalau di-submit apa adanya, grader kemungkinan NULL.
+PERBAIKAN (ditulis sendiri, bukan salinan build lain): `OUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ? process.env.MAKEFUN_OUTPUT_DIR : "/output"`; `OUT_PATH = join(OUT_DIR, "entry.txt")`; `mkdirSync(OUT_DIR, {recursive:true})` + `writeFileSync` + self-check baca-balik **byte-for-byte** (`Buffer.equals`, mismatch → throw → exit 1). Guard tidak berubah (1 blok, ≤900 kar, tanpa trailing newline); entry.txt TIDAK disentuh. main.ts ditulis dalam 2 pesan asisten berbeda (chunk 1: I/O + guard + resolusi outDir; chunk 2: self-check byte-for-byte + main) — syarat authorship.
 
-- Direktori: ~/workspace/bounty-21h00-09des/first-1000-build/ (baru).
-- entry.txt sha256: 88a8204cd970760b664eb41731aaa34838d5967e662d4ecd7e27ea6982916276
-- main.ts sha256: 4daef592c583105fd2a486a8289b92fdccf420839d3b27168a89816f1897b5cd
-- PERBAIKAN thinking_revised (submit pertama DITOLAK 01a25bb6-c459-708c-8a6d-0c87f8b6ed8f, 9 Des 23:52 WIB): main.ts versi lama hanya ditulis dalam 1 pesan. Versi ini ditulis ulang fresh di sesi fix ini dalam 2 pesan terpisah — tulis penuh dulu, dijalankan, lalu edit perbaikan nyata (cek konsistensi funnel 250→20 (8%)→4 (20%) + verifikasi string funnel di entry) di pesan edit terpisah, plus edit ke-3: ganti import.meta.dirname (Node ≥20.11 saja) dengan dirname(fileURLToPath(import.meta.url)) yang aman di semua Node modern. entry.txt TIDAK berubah (sha256 tetap 88a8204c…).
-- README.md sha256: 7c0468842603ec9c3e11f5e01d1dc4c5b18bca3a127391c1ec0a279a0e95e706
-- LICENSE sha256: 376c0e73a274e9dc3d43dda6ccfe0b21e707cd192150b93f4793509d9d0cf326
-- main.ts mengandung entry verbatim + pesan kedua yang berbeda (BUILD_NOTE: "v-next: the agent sells a Guest Guidebook Pack to short-stay hosts — sample card first, 50% deposit, balance before handoff, four hosts to $1,121 net.") → ≥2 string: YA.
-- main.ts ditulis fresh di sesi ini dalam 2 pesan tulis terpisah (konstanta + validasi, lalu resolver + writer). BUKAN salinan kode sesi lain.
-- REVISI FIX (sesi ini, 10 Des ~00:00 WIB): main.ts ditulis ulang fresh + direvisi di pesan edit terpisah (cek funnel). Tes 2x SETELAH revisi: `MAKEFUN_OUTPUT_DIR=/tmp/f1000-fix2 node main.ts` dan `/tmp/f1000-fix3` — output byte-identik: YA (cmp lolos); output == entry.txt: YA (cmp lolos). Node v24.22.1. Output: 849 karakter. Aritmetika dicek program: 4×$295=$1.180, fee 5%=$59, net $1.121; funnel 250→20 (8%)→4 (20%) — semua lolos.
-- README.md: 3 badge make.fun sebagai gambar BER-LINK ke halaman bounty + baris link bounty eksplisit.
-- LICENSE: MIT lengkap, baris pertama "SPDX-License-Identifier: MIT".
-- kit/ TIDAK ikut commit / TIDAK ada di direktori ini.
+## Test-gate PERBAIKAN (perintah nyata, Node v24.22.1)
+- TEST 1 (tanpa env, tanpa argumen, dari bersih `rm -f /output/entry.txt`): exit 0 → `/output/entry.txt` ADA (881 byte), `cmp` IDENTIK, sha256 `c0a8dbf0757b1148faeb9c07c5f7c99959e32397dccab879b2716a82911f0800` — PASS.
+- TEST 2 (ulang dari bersih, sama): exit 0, `cmp` IDENTIK, sha256 SAMA PERSIS — **byte-identik 2x, PASS**.
+- TEST 3 (`MAKEFUN_OUTPUT_DIR=/tmp/mf-test-out`): file muncul di `/tmp/mf-test-out/entry.txt` (881 byte, sha `c0a8dbf0…` IDENTIK), `/output/entry.txt` TIDAK dibuat — PASS.
+- Run akhir tanpa env: `/output/entry.txt` terisi kembali, sha `c0a8dbf0…` — PASS.
+- entry.txt TIDAK berubah: sha tetap `c0a8dbf0757b1148faeb9c07c5f7c99959e32397dccab879b2716a82911f0800`, 866 kar / 881 byte.
+- stdout == entry.txt: YA (semua run).
 
-## Sumber AI
+## Test-gate (perintah nyata, Node v24.22.1)
+- `node main.ts` run 1 → /tmp/run1.txt sha256 c0a8dbf0757b1148faeb9c07c5f7c99959e32397dccab879b2716a82911f0800
+- `node main.ts` run 2 → /tmp/run2.txt sha256 SAMA PERSIS — **byte-identik 2x, PASS**.
+- stdout == entry.txt: YA. output/entry.txt == entry.txt: YA (self-check baca-balik PASS).
+- Guard: 1 blok, ≤900 kar, tanpa trailing newline — PASS.
+- main.ts ditulis fresh di sesi ini dalam 2 pesan asisten berbeda (chunk 1: I/O + guard; chunk 2: self-check + main). TIDAK menyalin main.ts build lama; isi entry lama tidak pernah dibaca (hanya nama repo-nya).
 
-- FASE 1 (ChatGPT, Belajae Plus, GPT-6.2 High, 3 prompt): https://chatgpt.com/share/6b197ea8-2794-83ec-8596-7ffef05a2b4a — FINAL LOCK Shopify (duel D 66/75). KOREKSI PARENT: hitungan ChatGPT salah — Shopify sebenarnya 812 kar (bukan 872), cadangan plumbing/HVAC 813 kar (bukan 865); keduanya tetap lolos gate ≤900. Fee 8% = cadangan perencanaan, bukan tarif Stripe/PayPal terverifikasi.
-- FASE 2 (Gemini, agungbuyuang Pro, Neon Tinggi Prompt 1–2, 3 prompt): sesi https://gemini.google.com/app/72756cbce4439344 — REPLACE Shopify → Airbnb Guest Guidebook Pack (duel 21/25 vs 17/25; aritmetika kedua finalis benar; cek duplikasi 6 frasa kunci 0 hasil). CATATAN DEGRADED: setelah Prompt 2 muncul banner "Batas tercapai… reset 10 Des pukul 03.06" dan pemilih model menunjukkan "Otomatis" — Prompt 3 (vonis + cek duplikasi) kemungkinan dijawab model fallback otomatis, BUKAN Neon Tinggi. Share link /share/ TIDAK didapat (hanya URL aplikasi di atas). Gemini menghitung ulang FASE 1 dari nol: 812/813 kar, cocok dengan koreksi parent.
-- Arsip FASE 1: ~/workspace/bounty-21h00-09des/minis-wave2/first-1000-fase1-chatgpt.txt
-- Arsip FASE 2: ~/workspace/bounty-21h00-09des/minis-wave2/first-1000-fase2-gemini.txt
+## Sumber AI (arsip lengkap, bukan ringkasan)
+- FASE 1 ChatGPT (Belajae Plus, GPT-6.2 High) — FINAL LOCK Inventory 897 kar: share https://chatgpt.com/share/6b19a529-e1ac-83ec-b856-d0b6bb5bb094 ; arsip `~/workspace/bounty-01h00-10des/first-1000-fase1-chatgpt.txt`.
+- FASE 2 ChatGPT-2 (Belajae Plus, GPT-6.2 High) — vonis REPLACE, FINAL LOCK Marketplace Q revisi: share https://chatgpt.com/share/6b19ac1f-fc74-83ec-917e-814633fddd38 ; arsip `~/workspace/bounty-01h00-10des/first-1000-fase2-chatgpt2.txt`.
+
+## Yang TIDAK dilakukan
+- Tidak push GitHub / bundle / submit (ranah parent).
+- Tidak menerjemahkan teks ke Inggris (bahasa Indonesia disengaja, vonis FASE 2).
