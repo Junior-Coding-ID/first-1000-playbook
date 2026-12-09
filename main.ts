@@ -1,64 +1,36 @@
-// The First $1,000 Playbook — v-next (Marketplace Q revisi, FASE 2 REPLACE)
-// Node 22 stdlib only. Reads entry.txt, guards it, writes stdout + <outDir>/entry.txt.
-// outDir = $MAKEFUN_OUTPUT_DIR bila diset, fallback /output (direktori grader).
-// Chunk 1: I/O + guards + resolusi direktori output. Chunk 2 (pesan berikut):
-// self-check baca-balik byte-for-byte + entry point.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const HERE = dirname(fileURLToPath(import.meta.url));
-const ENTRY_PATH = join(HERE, "entry.txt");
-const OUT_DIR = process.env.MAKEFUN_OUTPUT_DIR
-  ? process.env.MAKEFUN_OUTPUT_DIR
-  : "/output";
-const OUT_PATH = join(OUT_DIR, "entry.txt");
+const ENTRY =
+  "Hari 1: AI agent mencari 300 toko marketplace dengan ≥80 SKU dan listing bermasalah; kirim audit 5 SKU publik + demo CSV. Pembayar: pemilik toko. Modal awal Rp0 (laptop, Sheets); Rp500.000 biaya kerja/AI dari deposit. Paket Rp5,5 juta/80 SKU: judul berbasis kata kunci pemilik, atribut/variasi, deskripsi, FAQ, CSV impor, daftar data yang perlu dikonfirmasi; tanpa janji ranking/penjualan. Hari 2: demo 15 menit, cek 10 baris CSV anonim, invoice; deposit 50% BI-FAST. Hari 3-6: agent merapikan 80 SKU/toko; saya cek 320 baris dan field wajib; klien mengunggah sendiri. Hari 7: satu revisi, serah terima, pelunasan. Funnel: 300→24 balasan (8%)→12 demo (50%)→4 klien (33%). Hitung: 4×Rp5,5jt−Rp500rb ops−Rp110rb buffer (0,5%)=Rp21,39jt ≈US$1.163 (Rp18.400/US$). Minta izin atas atribut/foto yang tak sah ditandai untuk konfirmasi. Kontak bisnis publik; satu follow-up.";
 
-export function loadEntry(): string {
-  const text = readFileSync(ENTRY_PATH, "utf-8");
-  return text;
-}
-
-export function guardEntry(text: string): void {
-  if (text.length === 0) throw new Error("entry.txt kosong");
-  if (text.length > 900)
-    throw new Error(`entry ${text.length} karakter > 900`);
-  if (text.endsWith("\n") || text.endsWith("\r"))
-    throw new Error("entry tidak boleh berakhir dengan newline");
-  if (text.includes("\n\n") || text.trim() !== text)
-    throw new Error("entry harus 1 blok tanpa baris kosong / spasi pinggir");
-}
-
-export function resolveOutDir(): string {
-  return OUT_DIR;
-}
-
-export function resolveOutPath(): string {
-  return OUT_PATH;
-}
-
-// Chunk 2: self-check baca-balik byte-for-byte + entry point.
-export function selfCheck(text: string): void {
-  if (!existsSync(OUT_PATH))
-    throw new Error(`${OUT_PATH} tidak ada`);
-  const back = readFileSync(OUT_PATH);
-  const orig = Buffer.from(text, "utf-8");
-  if (!back.equals(orig)) {
-    throw new Error(
-      `self-check gagal: ${OUT_PATH} tidak byte-identik dengan entry.txt`
-    );
+function resolveOutDir(): string {
+  const argv = process.argv.slice(2);
+  const flagIndex = argv.indexOf("--output");
+  if (flagIndex !== -1 && argv[flagIndex + 1]) {
+    const target = argv[flagIndex + 1];
+    return target.endsWith("/entry.txt")
+      ? target.slice(0, -"/entry.txt".length)
+      : target;
   }
-  if (back.length !== orig.length)
-    throw new Error("self-check gagal: panjang byte output berubah");
+  const envDir = process.env.MAKEFUN_OUTPUT_DIR;
+  if (envDir && envDir.trim() !== "") {
+    return envDir;
+  }
+  return "/output";
 }
 
 function main(): void {
-  const text = loadEntry();
-  guardEntry(text);
-  mkdirSync(OUT_DIR, { recursive: true });
-  writeFileSync(OUT_PATH, text, "utf-8");
-  selfCheck(text);
-  process.stdout.write(text);
+  const outDir = resolveOutDir();
+  mkdirSync(outDir, { recursive: true });
+  const outPath = join(outDir, "entry.txt");
+  writeFileSync(outPath, ENTRY, "utf8");
+  const back = readFileSync(outPath, "utf8");
+  if (back !== ENTRY) {
+    console.error("mismatch: read-back differs from ENTRY");
+    process.exit(1);
+  }
+  console.error(`verified byte-for-byte: ${outPath}`);
 }
 
 main();
